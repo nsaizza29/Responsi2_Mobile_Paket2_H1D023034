@@ -1,4 +1,4 @@
-# Responsi 2 Mobile Paket 2
+# RESPONSI 2 MOBILE PAKET 2
 - Nama   : Nisa Izzatul Ummah
 - NIM    : H1D023034
 - Shift  : D
@@ -7,6 +7,18 @@
 https://github.com/user-attachments/assets/db21a2e6-34e5-49d1-b29c-3d6489876453
 
 ## PENJELASAN KODE
+
+### API ENDPOINTS
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| POST | `/registrasi` | User registration |
+| POST | `/login` | User login |
+| GET | `/barang` | Get all products |
+| POST | `/barang` | Create new product |
+| PUT | `/barang/{id}` | Update product |
+| DELETE | `/barang/{id}` | Delete product |
+
 
 ## 1. FUNGSI UTAMA (main.dart)
 
@@ -19,9 +31,9 @@ void main() {
 **Apa yang dilakukan:** 
 - Fungsi pertama yang dijalankan saat app dibuka
 - `runApp()`: Memasang widget `MyApp` sebagai root aplikasi
-- **Analoginya:** Pintu masuk utama gedung
+- Analoginya: Pintu masuk utama gedung
 
-### **1.2 Class `MyApp` & `_MyAppState`**
+### 1.2 Class `MyApp` & `_MyAppState`
 ```dart
 class MyApp extends StatefulWidget {
   const MyApp({Key? key}) : super(key: key);
@@ -34,7 +46,7 @@ class MyApp extends StatefulWidget {
 - `StatefulWidget`: Bisa berubah (seperti halaman yang bisa refresh)
 - `StatelessWidget`: Statis/tidak berubah (seperti label)
 
-### **1.3 Fungsi `initState()`**
+### 1.3 Fungsi `initState()`
 ```dart
 @override
 void initState() {
@@ -45,9 +57,9 @@ void initState() {
 **Apa yang dilakukan:**
 - Dijalankan SEKALI saat widget pertama kali dibuat
 - Memanggil fungsi `isLogin()` untuk cek status login
-- **Waktu eksekusi:** Sebelum UI ditampilkan ke user
+- Waktu eksekusi: Sebelum UI ditampilkan ke user
 
-### **1.4 Fungsi `isLogin()`**
+### 1.4 Fungsi `isLogin()`
 ```dart
 void isLogin() async {
   var token = await UserInfo().getToken();
@@ -66,8 +78,8 @@ void isLogin() async {
 1. `await UserInfo().getToken()`: Ambil token dari penyimpanan HP
 2. `async/await`: Tunggu proses ambil data selesai (jangan freeze UI)
 3. Cek token:
-   - **Ada token** → Set halaman ke `BarangPage()` (langsung masuk)
-   - **Tidak ada token** → Set halaman ke `LoginPage()` (harus login dulu)
+   - Ada token → Set halaman ke `BarangPage()` (langsung masuk)
+   - Tidak ada token → Set halaman ke `LoginPage()` (harus login dulu)
 4. `setState()`: Memberi tahu Flutter bahwa UI perlu diupdate
 
 **Analogi:** 
@@ -77,9 +89,9 @@ void isLogin() async {
 
 ---
 
-## 🔐 **2. FUNGSI AUTHENTIKASI**
+## FUNGSI AUTHENTIKASI
 
-### **2.1 Fungsi `login()` di LoginBloc**
+### 2.1 Fungsi `login()` di LoginBloc
 ```dart
 static Future<Login> login({String? email, String? password}) async {
   String apiUrl = ApiUrl.login;
@@ -122,7 +134,7 @@ static Future<Login> login({String? email, String? password}) async {
 }
 ```
 
-### **2.2 Fungsi `setToken()` di UserInfo**
+### 2.2 Fungsi `setToken()` di UserInfo
 ```dart
 Future setToken(String value) async {
   final SharedPreferences pref = await SharedPreferences.getInstance();
@@ -132,13 +144,13 @@ Future setToken(String value) async {
 **Cara kerja:**
 1. `SharedPreferences.getInstance()`: Akses penyimpanan lokal HP
 2. `pref.setString()`: Simpan token dengan key "token"
-3. **Lokasi penyimpanan:** Di file sistem HP, bukan di RAM (tetap ada setelah app ditutup)
+3. Lokasi penyimpanan: Di file sistem HP, bukan di RAM (tetap ada setelah app ditutup)
 
 **Analoginya:** 
 - Seperti menyimpan kunci hotel di laci kamar
 - Bisa diambil lagi nanti meski sudah keluar kamar
 
-### **2.3 Fungsi `logout()` di LogoutBloc**
+### 2.3 Fungsi `logout()` di LogoutBloc
 ```dart
 static Future logout() async {
   await UserInfo().logout();
@@ -158,9 +170,9 @@ Future logout() async {
 
 ---
 
-## 📦 **3. FUNGSI INVENTARIS (BarangBloc)**
+## 3. FUNGSI INVENTARIS (BarangBloc)
 
-### **3.1 Fungsi `getBarangs()` - Ambil Semua Barang**
+### 3.1 Fungsi `getBarangs()` - Ambil Semua Barang
 ```dart
 static Future<List<Barang>> getBarangs() async {
   String apiUrl = ApiUrl.listBarang;
@@ -195,7 +207,7 @@ List<Barang> = [
 ]
 ```
 
-### **3.2 Fungsi `addBarang()` - Tambah Barang Baru**
+### 3.2 Fungsi `addBarang()` - Tambah Barang Baru
 ```dart
 static Future addBarang({Barang? barang}) async {
   String apiUrl = ApiUrl.createBarang;
@@ -219,7 +231,7 @@ static Future addBarang({Barang? barang}) async {
 - Harus diubah dulu ke `String`
 - Server nanti akan parse string tersebut jadi number
 
-### **3.3 Fungsi `updateBarang()` - Edit Barang**
+### 3.3 Fungsi `updateBarang()` - Edit Barang
 ```dart
 static Future updateBarang({required Barang barang}) async {
   String apiUrl = ApiUrl.updateBarang(int.parse(barang.id!));
@@ -244,7 +256,7 @@ static Future updateBarang({required Barang barang}) async {
 2. Method HTTP: `PUT` bukan `POST`
 3. `jsonEncode(body)`: Untuk PUT perlu encode body ke JSON string
 
-### **3.4 Fungsi `deleteBarang()` - Hapus Barang**
+### 3.4 Fungsi `deleteBarang()` - Hapus Barang
 ```dart
 static Future<bool> deleteBarang({int? id}) async {
   String apiUrl = ApiUrl.deleteBarang(id!);
@@ -261,9 +273,9 @@ static Future<bool> deleteBarang({int? id}) async {
 
 ---
 
-## 🚚 **4. FUNGSI API HELPER (api.dart)**
+## 4. FUNGSI API HELPER (api.dart)
 
-### **4.1 Fungsi `post()`**
+### 4.1 Fungsi `post()`
 ```dart
 Future<dynamic> post(dynamic url, dynamic data) async {
   var token = await UserInfo().getToken();
@@ -290,7 +302,7 @@ Future<dynamic> post(dynamic url, dynamic data) async {
 4. `try-catch`: Tangkap error jika tidak ada internet (`SocketException`)
 5. `_returnResponse()`: Proses response berdasarkan status code
 
-### **4.2 Fungsi `_returnResponse()` - Error Handler**
+### 4.2 Fungsi `_returnResponse()` - Error Handler
 ```dart
 dynamic _returnResponse(http.Response response) {
   switch (response.statusCode) {
@@ -305,17 +317,17 @@ dynamic _returnResponse(http.Response response) {
 }
 ```
 **Status Code Artinya:**
-- **200**: Success (OK)
-- **400**: Bad Request (Data yang dikirim salah format)
-- **401/403**: Unauthorized (Token invalid/tidak ada akses)
-- **422**: Unprocessable Entity (Validasi gagal, misal email sudah terdaftar)
-- **500**: Server Error (Masalah di server)
+- 200: Success (OK)
+- 400: Bad Request (Data yang dikirim salah format)
+- 401/403: Unauthorized (Token invalid/tidak ada akses)
+- 422: Unprocessable Entity (Validasi gagal, misal email sudah terdaftar)
+- 500: Server Error (Masalah di server)
 
 ---
 
-## 🎨 **5. FUNGSI UI WIDGET**
+## FUNGSI UI WIDGET
 
-### **5.1 Fungsi `build()` di BarangPage**
+### 5.1 Fungsi `build()` di BarangPage
 ```dart
 @override
 Widget build(BuildContext context) {
@@ -337,7 +349,7 @@ Scaffold (Kerangka Halaman)
 └── FloatingActionButton (Tombol tambah)
 ```
 
-### **5.2 Fungsi `_buildBody()` dengan FutureBuilder**
+### 5.2 Fungsi `_buildBody()` dengan FutureBuilder
 ```dart
 Widget _buildBody() {
   return FutureBuilder<List>(
@@ -361,13 +373,13 @@ Widget _buildBody() {
 **Cara kerja FutureBuilder:**
 1. `future`: Fungsi async yang mengembalikan data (dalam hal ini `BarangBloc.getBarangs()`)
 2. `builder`: Fungsi yang dipanggil berulang setiap state berubah
-3. **States of snapshot:**
+3. States of snapshot:
    - `ConnectionState.waiting`: Masih loading
    - `hasError`: Ada error
    - `hasData`: Data sudah tersedia
    - `data!.isEmpty`: Data kosong
 
-### **5.3 Fungsi Form Validation di BarangForm**
+### 5.3 Fungsi Form Validation di BarangForm
 ```dart
 validator: (value) {
   if (value == null || value.isEmpty) {
@@ -381,7 +393,7 @@ validator: (value) {
 - Return `null` = valid
 - Di-trigger saat: Form disubmit, field kehilangan fokus
 
-### **5.4 Fungsi `_simpan()` - Simpan Barang Baru**
+### 5.4 Fungsi `_simpan()` - Simpan Barang Baru
 ```dart
 void _simpan() async {
   setState(() => _isLoading = true);  // Tampilkan loading
@@ -447,9 +459,9 @@ void _simpan() async {
 
 ---
 
-## 🔧 **6. FUNGSI HELPER LAINNYA**
+## FUNGSI HELPER LAINNYA
 
-### **6.1 Factory Constructor `Barang.fromJson()`**
+### 6.1 Factory Constructor `Barang.fromJson()`
 ```dart
 factory Barang.fromJson(Map<String, dynamic> obj) {
   return Barang(
@@ -467,7 +479,7 @@ factory Barang.fromJson(Map<String, dynamic> obj) {
 - Bisa ada logika sebelum membuat object
 - `int.tryParse()`: Safe conversion (jika gagal, return null bukan error)
 
-### **6.2 Fungsi `_getStockColor()` - Warna Stok**
+### 6.2 Fungsi `_getStockColor()` - Warna Stok
 ```dart
 Color _getStockColor(int stock) {
   if (stock > 10) return const Color(0xFFD1FAE5);  // Hijau muda
@@ -477,9 +489,9 @@ Color _getStockColor(int stock) {
 ```
 **Sistem warna HEX:**
 - `0xFFD1FAE5` = `0xFF` (opacity 100%) + `D1FAE5` (kode warna RGB)
-- **Aturan:** >10 = hijau, 1-10 = kuning, 0 = merah
+- Aturan: >10 = hijau, 1-10 = kuning, 0 = merah
 
-### **6.3 Format Currency di BarangDetail**
+### 6.3 Format Currency di BarangDetail
 ```dart
 final currencyFormat = NumberFormat.currency(
   locale: 'id_ID', 
@@ -497,9 +509,9 @@ currencyFormat.format(data.harga ?? 0)  // Hasil: "Rp 5.000"
 
 ---
 
-## 🎯 **7. ALUR KOMPLIT CONTOH KASUS: TAMBAH BARANG**
+## 7. ALUR KOMPLIT CONTOH KASUS: TAMBAH BARANG
 
-### **Step 1: User mengisi form**
+### Step 1: User mengisi form
 ```dart
 // Di BarangForm.dart
 _namaBarangController.text = "Mie Instan"      // User ketik
@@ -507,7 +519,7 @@ _hargaController.text = "3000"                  // User ketik
 _jumlahController.text = "50"                   // User ketik
 ```
 
-### **Step 2: User klik "Simpan"**
+### Step 2: User klik "Simpan"
 ```dart
 // Validasi form dulu
 if (_formKey.currentState!.validate()) {
@@ -515,12 +527,12 @@ if (_formKey.currentState!.validate()) {
 }
 ```
 
-### **Step 3: Proses di fungsi `_simpan()`**
+### Step 3: Proses di fungsi `_simpan()`
 ```dart
 // 1. Buat object Barang
 Barang newBarang = Barang(
-  namaBarang: "Mie Instan",
-  harga: 3000,      // int.parse("3000") = 3000
+  namaBarang: "Wagyu A5",
+  harga: 300000,      // int.parse("300000") = 300000
   jumlah: 50,       // int.parse("50") = 50
   tanggalMasuk: "2024-01-15",
   tanggalKadaluwarsa: "2024-12-31"
@@ -530,7 +542,7 @@ Barang newBarang = Barang(
 await BarangBloc.addBarang(barang: newBarang);
 ```
 
-### **Step 4: BarangBloc memproses**
+### Step 4: BarangBloc memproses
 ```dart
 // Di BarangBloc.addBarang()
 var body = {
@@ -544,7 +556,7 @@ var body = {
 // Kirim ke server via Api().post()
 ```
 
-### **Step 5: API Helper mengirim request**
+### Step 5: API Helper mengirim request
 ```dart
 // Di Api().post()
 headers: {
@@ -553,7 +565,7 @@ headers: {
 // Token otomatis ditambahkan
 ```
 
-### **Step 6: Server merespon**
+### Step 6: Server merespon
 ```json
 {
   "status": true,
@@ -561,7 +573,7 @@ headers: {
 }
 ```
 
-### **Step 7: UI menampilkan feedback**
+### Step 7: UI menampilkan feedback
 ```dart
 // Tampilkan snackbar
 ScaffoldMessenger.of(context).showSnackBar(
@@ -572,7 +584,7 @@ ScaffoldMessenger.of(context).showSnackBar(
 Navigator.pushReplacement(context, MaterialPageRoute(...));
 ```
 
-### **Step 8: BarangPage refresh otomatis**
+### Step 8: BarangPage refresh otomatis
 ```dart
 // FutureBuilder akan otomatis panggil ulang
 // BarangBloc.getBarangs() karena state berubah
@@ -580,9 +592,9 @@ Navigator.pushReplacement(context, MaterialPageRoute(...));
 
 ---
 
-## 💡 **KONSEP PENTING YANG DIGUNAKAN**
+## KONSEP YANG DIGUNAKAN
 
-### **1. Async/Await Pattern**
+### 1. Async/Await Pattern
 ```dart
 Future<void> contoh() async {
   print("1. Mulai");
@@ -593,7 +605,7 @@ Future<void> contoh() async {
 **Tanpa async/await:** Aplikasi freeze saat tunggu data
 **Dengan async/await:** Aplikasi tetap responsif
 
-### **2. State Management dengan setState**
+### 2. State Management dengan setState
 ```dart
 setState(() {
   _isLoading = true;  // UI akan di-rebuild
@@ -601,11 +613,11 @@ setState(() {
 ```
 **Efek:** Widget di-rebuild ulang dengan data baru
 
-### **3. Build Context**
+### 3. Build Context
 - `context`: Objek yang tahu posisi widget dalam tree
 - Digunakan untuk: Navigation, Theme access, Scaffold access
 
-### **4. Key dalam Form**
+### 4. Key dalam Form
 ```dart
 final _formKey = GlobalKey<FormState>();
 ```
@@ -615,32 +627,7 @@ final _formKey = GlobalKey<FormState>();
 
 ---
 
-## 🚨 **FUNGSI YANG PERLU DIPERHATIKAN**
-
-### **Fungsi Berbahaya: `!` (Bang Operator)**
-```dart
-okClick!();  // Artinya: "Saya yakin ini tidak null"
-```
-**Risiko:** Jika ternyata null, app akan crash
-**Solusi:** Gunakan null check dulu
-```dart
-if (okClick != null) {
-  okClick();
-}
-```
-
-### **Fungsi Potensi Error: `int.parse()`**
-```dart
-int.parse(_hargaController.text)  // Crash jika text bukan angka
-```
-**Lebih aman:**
-```dart
-int.tryParse(_hargaController.text) ?? 0  // Jika gagal, gunakan 0
-```
-
----
-
-## 📊 **SUMMARY FUNGSI UTAMA**
+## SUMMARY FUNGSI UTAMA
 
 | Fungsi | Lokasi | Tujuan | Input | Output |
 |--------|---------|---------|--------|---------|
@@ -658,7 +645,7 @@ int.tryParse(_hargaController.text) ?? 0  // Jika gagal, gunakan 0
 3. **Async Programming**: Gunakan async/await untuk operasi jaringan
 4. **Error Handling**: Selalu handle kemungkinan error
 
-Semua fungsi bekerja bersama seperti **tim orkestra**:
+Semua fungsi bekerja bersama seperti **tim**:
 - **UI Functions** = Pemain musik (tampilkan sesuatu)
 - **BLoC Functions** = Konduktor (atur alur logika)
 - **API Functions** = Kurir (antar data ke/dari server)
