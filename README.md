@@ -3,8 +3,11 @@
 - NIM    : H1D023034
 - Shift  : D
 
-## Demo Aplikasi
+## DEMO APLIKASI
 https://github.com/user-attachments/assets/db21a2e6-34e5-49d1-b29c-3d6489876453
+
+link dokumentasi aplikasi : https://drive.google.com/drive/folders/1Eh6GsMcok8Ce2t83FqaeSYpJNvIBesH8 
+(ukurannya kegedean mas)
 
 ## PENJELASAN KODE
 
